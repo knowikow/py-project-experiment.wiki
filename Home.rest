@@ -1,8 +1,52 @@
-# Experimenting with semantic release for Python projects
+=======================================================
+Experimenting with semantic release for Python projects
+=======================================================
 
-## Workflows
+Workflow
+========
 
-### On push PR to master
+Merge PR to master
+------------------
+
+1. Calculate new version according to PR labels
+2. Create or update draft release (version = <semver>-rc<n>)
+3. Update "Unreleased" section of CHANGELOG.md
+4. Update version variables in files -- configurable, e.g. __version__ in Python
+5. Run tests
+6. Build distribution packages
+7. For Python: upload to pypi-test
+
+
+Publish release
+---------------
+
+1. Take version from last draft release, remove -rc<n>
+2. Rename "Unreleased" section of CHANGELOG.md to <version>
+3. Update version variables in files -- configurable, e.g. __version__ in Python
+4. Run tests
+5. Build distribution packages
+6. For Python: upload to pypi
+
+
+Tasks
+=====
+
+Calculate new version according to PR labels
+--------------------------------------------
+
+
+
+
+Create or update draft release
+------------------------------
+
+
+
+Original text
+=============
+
+On push PR to master
+--------------------
 
 - Create or update draft release
    - https://github.com/marketplace/actions/gh-release
@@ -25,7 +69,8 @@
    - https://github.com/pypa/gh-action-pypi-publish :white_check_mark:
 
 
-### On publish release
+On publish release
+------------------
 
 - version = <semver>
 - Rename "Unreleased" section of CHANGELOG.md to <version>
